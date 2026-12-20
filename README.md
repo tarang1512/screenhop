@@ -20,12 +20,12 @@ pip install -r requirements.txt      # numpy, Pillow; ffmpeg must be on PATH
 
 python3 screenhop.py \
   --photos ./photos \
-  --audio track.mp3 \
+  --music track.mp3 \
   --bpm 120 \
   --out out.mp4
 ```
 
-Options: `--region x,y,w,h` to pin the window manually instead of detecting it, `--fps`, `--size`, `--hold` for the beat dwell time. Run `-h` for the full list.
+Options: `--regions regions.json` to pin windows manually instead of detecting them, `--style {window,card}`, `--fps`, `--size`, `--bpm`, `--hold`. Run `-h` for the full list.
 
 `FFMPEG` / `FFPROBE` environment variables override binary discovery.
 
