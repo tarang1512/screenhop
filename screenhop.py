@@ -22,7 +22,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageOps, ImageDraw, ImageFilter
 
-Image.MAX_IMAGE_PIXELS = None
+# A 200 MP cap: large enough for any phone photo, small enough that a crafted
+# image cannot exhaust memory (Pillow's default guard, raised deliberately).
+Image.MAX_IMAGE_PIXELS = 200_000_000
 FFMPEG = os.environ.get("FFMPEG") or shutil.which("ffmpeg") or os.path.expanduser("~/.local/bin/ffmpeg")
 FFPROBE = os.environ.get("FFPROBE") or shutil.which("ffprobe") or os.path.expanduser("~/.local/bin/ffprobe")
 IMAGE_EXTS = {".jpg", ".jpeg", ".png", ".webp", ".bmp", ".tif", ".tiff", ".heic"}
